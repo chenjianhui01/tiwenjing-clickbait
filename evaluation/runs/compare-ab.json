@@ -1,0 +1,15 @@
+{
+  "n": 24,
+  "paired": 24,
+  "matches": 23,
+  "agreement_all": 0.95833,
+  "conclusive_pairs": 12,
+  "class_agreement": 1.0,
+  "kappa": 1.0,
+  "level_pairs": 9,
+  "level_agreement": 0.88889,
+  "quadratic_kappa": 0.97479,
+  "differences": [
+    "195014e49e72"
+  ]
+}

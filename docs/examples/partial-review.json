@@ -1,0 +1,35 @@
+{
+  "inherit": true,
+  "plan": {
+    "id":"committee-demo",
+    "entry":"合成示例，完整新闻题名",
+    "neutral":"委员会已通过方案，报道附执行名单",
+    "display":{"T":"委员会已通过方案，附执行名单"},
+    "paths":{"main":{"end":"read","goal":"核对该次会议的表决状态和报道所附名单"}},
+    "atoms":{
+      "vote":{"kind":"content","cue":"委员会已通过方案","text":"本次会议已通过方案","test":"会议已作出通过决定","path":"main","display":["T"],"basis":"explicit","importance":3},
+      "list":{"kind":"resource","cue":"附执行名单","text":"报道附执行名单","test":"报道提供可读的执行名单","path":"main","display":["T"],"basis":"explicit","importance":3}
+    }
+  },
+  "record":{
+    "mode":"standard",
+    "binding":{"work":"committee-demo"},
+    "paths":{"main":{"label":"正文及附件"}},
+    "scope":{"display_complete":true,"content_complete":false,"sensory":"na","pending":[{"axis":"M","state":"missing","reason":"未取得附件部分，不能核对名单。","path":"main"}]},
+    "answer":"纪要第三段说明会议尚未表决。附件部分未取得，名单待核。",
+    "sources":{
+      "T":{"stage":"display","at":"题名","origin":"case_file","observed_at":"2026-01-01T01:00:00Z"},
+      "C":{"stage":"content","at":"报道所载纪要第三段","quote":"委员会本次会议未对该方案表决，仍在征求意见。","origin":"case_file","observed_at":"2026-01-01T01:01:00Z"}
+    },
+    "readings":[{"signals":{}}],
+    "claims":{"vote":{"f":0,"evidence":["C"]},"list":{"f":null}},
+    "issues":{
+      "status":{"claims":["vote"],"kind":"conflict","deviation":4,"impact":{"J7":3},"reason":"同一次会议的纪要明确未表决。","core_effect":"将征求意见误读为已有通过决定。","correction":"委员会仍在征求意见，本次会议未表决。","refs":["C"]}
+    },
+    "rechecks":{
+      "vote":{"finding":"conflict","refs":["C"],"reason":"纪要第三段明确本次会议未表决。即使另有执行名单也不能证明已通过。"},
+      "list":{"finding":"open","refs":["C"],"reason":"只有纪要摘录，不能据此判断附件是否存在。"}
+    }
+  },
+  "routes":{"main":{"coverage":"partial","event":"unknown","refs":["C"],"reason":"仅见纪要片段，无法评价阅读过程。"}}
+}

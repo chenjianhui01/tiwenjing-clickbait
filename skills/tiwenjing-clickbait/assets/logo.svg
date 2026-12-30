@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="题文镜">
+  <rect width="128" height="128" rx="32" fill="#006C61"/>
+  <g stroke-linecap="round">
+    <path d="M16 50h43" stroke="#FFDA78" stroke-width="9"/>
+    <path d="M14 63h42M14 75h29" stroke="#FFFDF2" stroke-width="5"/>
+    <path d="M96 78l15 16" stroke="#FFDA78" stroke-width="12"/>
+  </g>
+  <circle cx="76" cy="58" r="28.5" fill="#006C61" stroke="#FFFDF2" stroke-width="5"/>
+  <path d="M57.3 43H89a6.5 6.5 0 0 1 0 13H52.1A24 24 0 0 1 57.3 43Z" fill="#FFDA78"/>
+  <path d="M52.1 60H81a3.5 3.5 0 0 1 0 7H53.75A24 24 0 0 1 52.1 60ZM55.9 71H73a3.5 3.5 0 0 1 0 7H62.75A24 24 0 0 1 55.9 71Z" fill="#FFFDF2"/>
+</svg>

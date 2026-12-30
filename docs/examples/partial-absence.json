@@ -1,0 +1,148 @@
+{
+  "inherit": true,
+  "plan": {
+    "id": "reports-demo",
+    "entry": "合成示例，完整资料卡",
+    "neutral": "报告正文含逐月明细，另有讲解录像",
+    "display": {
+      "T": "报告正文含逐月明细，另附讲解录像"
+    },
+    "paths": {
+      "main": {
+        "end": "read",
+        "goal": "核对正文逐月明细和讲解录像"
+      }
+    },
+    "atoms": {
+      "months": {
+        "kind": "content",
+        "cue": "正文含逐月明细",
+        "text": "报告正文包含逐月明细",
+        "test": "报告正文列出逐月数据",
+        "path": "main",
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "importance": 3
+      },
+      "film": {
+        "kind": "resource",
+        "cue": "另附讲解录像",
+        "text": "另附讲解录像",
+        "test": "可访问讲解录像",
+        "path": "main",
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "importance": 3
+      }
+    }
+  },
+  "record": {
+    "mode": "standard",
+    "binding": {
+      "work": "reports-demo"
+    },
+    "paths": {
+      "main": {
+        "label": "正文及附件"
+      }
+    },
+    "scope": {
+      "display_complete": true,
+      "content_complete": false,
+      "sensory": "na",
+      "pending": [
+        {
+          "axis": "M",
+          "state": "missing",
+          "reason": "附件区未取得，讲解录像待核。",
+          "path": "main"
+        }
+      ]
+    },
+    "answer": "报告正文仅给年度合计，未提供逐月明细。未取得附件区，录像待核。",
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "题名",
+        "origin": "case_file",
+        "observed_at": "2026-01-01T01:00:00Z"
+      },
+      "C": {
+        "stage": "content",
+        "at": "正文第 1 至 4 页核对记录",
+        "quote": "已逐页核对报告正文全部四页，含图表及页下注解，只有全年合计数，未列逐月数据。",
+        "origin": "case_file",
+        "observed_at": "2026-01-01T01:01:00Z"
+      }
+    },
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "months": {
+        "f": 0,
+        "evidence": [
+          "C"
+        ]
+      },
+      "film": {
+        "f": null
+      }
+    },
+    "issues": {
+      "omission": {
+        "claims": [
+          "months"
+        ],
+        "refs": [
+          "C"
+        ],
+        "kind": "missing",
+        "absence_check": {
+          "claim": "months",
+          "complete": true,
+          "scope": "报告正文全部四页，含图表与页下注解"
+        },
+        "deviation": 4,
+        "impact": {
+          "J5": 3
+        },
+        "reason": "正文无法取得承诺的逐月明细。",
+        "core_effect": "无法由年度合计还原各月数据。",
+        "correction": "正文仅列出年度合计。"
+      }
+    },
+    "rechecks": {
+      "months": {
+        "finding": "conflict",
+        "refs": [
+          "C"
+        ],
+        "reason": "已核查正文全部页面，图表也无逐月数据。标题指定正文，另附录像不能补足这一交付。"
+      },
+      "film": {
+        "finding": "open",
+        "refs": [
+          "C"
+        ],
+        "reason": "正文核对记录不覆盖附件区。"
+      }
+    }
+  },
+  "routes": {
+    "main": {
+      "coverage": "partial",
+      "event": "unknown",
+      "refs": [
+        "C"
+      ],
+      "reason": "未取得附件区，未走完整阅读路径。"
+    }
+  }
+}

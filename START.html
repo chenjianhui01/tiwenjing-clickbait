@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>题文镜 · 试用与安装</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e32;--teal:#006c61;--red:#b43c1f;--muted:#526761;--line:#d1dad1;--yellow:#ffdf88}
+body{margin:0;background:#f6f6ef;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header,main,footer{max-width:1100px;margin:auto;padding:0 32px}
+header,footer,.row,.brand,.choice,.strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.row,.strip{justify-content:space-between}
+header{padding-block:20px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:19px;gap:10px}
+.brand svg{width:38px;height:38px}
+small,footer,.note{font-size:14px;color:var(--muted)}
+code,.mono{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.045em;line-height:1.22;margin:11px 0}
+h2{font-size:26px;letter-spacing:-.025em}
+h3{font-size:19px}
+.hero{padding:38px 0 26px}
+.hero p{color:var(--muted);margin-top:13px}
+.tag{font-size:13px;letter-spacing:.08em;font-weight:700;color:var(--teal)}
+button,select,a{font:inherit;cursor:pointer;color:var(--teal)}
+button,select,header a{border-radius:9px;border:1px solid var(--line);padding:8px 15px;background:white;text-decoration:none;font-weight:600;font-size:15px}
+header a{border:1px solid var(--teal);background:transparent}
+button:hover,select:hover,header a:hover{border-color:var(--teal)}
+button[aria-pressed=true],.primary{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d17220;outline-offset:3px}
+.choice{gap:8px}
+main>section{margin-bottom:25px}
+.frame{border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.toolbar{padding:17px 24px;border-bottom:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.paper,.verdict{padding:26px 30px;min-width:0}
+.paper{background:#fff}
+.verdict{background:#103c3b;color:#fff}
+.verdict small{color:#b8d6c9}
+.verdict strong{color:var(--yellow);font-size:28px;line-height:1.4}
+.verdict p{margin-top:15px;color:#e4f1e9}
+.paper h2{font-size:25px;line-height:1.46;margin:10px 0 19px}
+.rule{border-top:1px dashed var(--line);padding-top:14px}
+.paper strong{background:linear-gradient(transparent 55%,var(--yellow) 55%)}
+.paper p{margin:4px 0}
+#swap{margin-top:16px}
+#swap button{font-size:14px}
+.axes{margin-top:17px;border-top:1px solid #49716b;padding-top:11px;display:grid;gap:6px}
+.axis{display:grid;grid-template-columns:7em 1fr;gap:10px;font-size:15px}
+.axis b{color:#ffdb87;font-weight:600}
+.strip{padding:15px 24px;background:#e8f2ea;gap:12px}
+.strip p{flex:1;min-width:210px}
+.strip output{font-size:14px}
+.note{margin:10px 2px}
+#install{padding:26px 0 0;border-top:1px solid var(--line);margin-top:35px}
+#install h2{margin-bottom:10px}
+#install .frame{padding:23px 26px;margin-top:16px}
+label{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--muted)}
+pre{margin:14px 0;background:#edf2eb;border-radius:9px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+ol{margin:16px 0 0;padding-left:1.35em}
+li{padding-left:6px;margin-bottom:10px}
+li::marker{color:var(--teal);font-weight:bold}
+summary{cursor:pointer;font-weight:650;color:var(--teal)}
+details{border-top:1px solid var(--line);padding:16px 0 2px}
+details p{margin:8px 0}
+footer{padding-block:18px 30px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:740px){header,main,footer{padding-inline:16px}.pair{grid-template-columns:1fr}.brand small{display:none}.hero{padding:25px 0 20px}.paper,.verdict,.toolbar,.strip,#install .frame{padding:17px}.paper h2{font-size:22px}.verdict strong{font-size:23px}.choice{gap:6px}button,select,header a{padding:8px 11px;font-size:14px}.axis{grid-template-columns:6.5em 1fr}header{gap:5px}.strip p{min-width:100%}.toolbar .choice{width:100%}.toolbar button{flex:auto}h1{font-size:clamp(27px,7.4vw,36px)}}
+</style>
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="题文镜">
+  <rect width="128" height="128" rx="32" fill="#006C61"/>
+  <g stroke-linecap="round">
+    <path d="M16 50h43" stroke="#FFDA78" stroke-width="9"/>
+    <path d="M14 63h42M14 75h29" stroke="#FFFDF2" stroke-width="5"/>
+    <path d="M96 78l15 16" stroke="#FFDA78" stroke-width="12"/>
+  </g>
+  <circle cx="76" cy="58" r="28.5" fill="#006C61" stroke="#FFFDF2" stroke-width="5"/>
+  <path d="M57.3 43H89a6.5 6.5 0 0 1 0 13H52.1A24 24 0 0 1 57.3 43Z" fill="#FFDA78"/>
+  <path d="M52.1 60H81a3.5 3.5 0 0 1 0 7H53.75A24 24 0 0 1 52.1 60ZM55.9 71H73a3.5 3.5 0 0 1 0 7H62.75A24 24 0 0 1 55.9 71Z" fill="#FFFDF2"/>
+</svg>题文镜 <small class="mono">tiwenjing-clickbait</small></div><a href="#install">安装到项目 ↓</a></header>
+<main>
+<div class="hero">
+<div class="tag">标题党检测　/　离线示例</div>
+<h1>标题说免费，点开后呢？</h1>
+<p>切换正文，看看同一句标题为什么会得到不同判断。下方都是合成示例，页面不会上传内容或调用模型。</p>
+</div>
+<noscript>请启用本地 JavaScript 查看演示，或在解压目录运行 python3 -B -S tools/install.py --demo。</noscript>
+<section aria-label="合成示例">
+<div class="frame">
+<div class="toolbar row">
+<div class="choice" id="modes" role="group" aria-label="选择材料">
+<button data-id="B" aria-pressed="true">文章</button><button data-id="P" aria-pressed="false">图文</button><button data-id="V" aria-pressed="false">视频</button><button data-id="G" aria-pressed="false">只有标题</button>
+</div>
+<small id="case"></small>
+</div>
+<div class="pair" aria-live="polite">
+<div class="paper"><div class="tag">点击前看到的内容</div><h2 id="headline"></h2>
+<p id="cover"></p>
+<div class="rule"><small id="source"></small><p id="evidence"></p></div>
+<div class="choice" id="swap" role="group" aria-label="替换正文"><button data-id="B" aria-pressed="true">仅试用七天</button><button data-id="A" aria-pressed="false">全部免费</button></div>
+</div>
+<div class="verdict">
+<div class="row"><small>检测结果</small><small id="score"></small></div>
+<strong id="label"></strong><p id="why"></p>
+<div class="axes"><div class="axis"><span>过度诱导</span><b id="i"></b></div><div class="axis"><span>实质误导</span><b id="m"></b></div></div>
+</div>
+</div>
+<div class="strip"><p id="prompt"></p><button class="primary" data-copy="prompt">复制提问</button></div>
+</div>
+<p class="note">示例来自包内已标注记录。换成自己的内容时，把问题和材料交给已加载技能的 Agent。标题党指数不代表事实为假的概率。</p>
+</section>
+<section id="install">
+<h2>把技能放进你的项目</h2>
+<p>复用 Agent 已有的模型。选择一种安装方式即可，无需额外模型密钥。</p>
+<div class="frame">
+<div class="row">
+<label>使用的 Agent <select id="host"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="gemini">Gemini CLI</option></select></label>
+<label>操作系统 <select id="os"><option value="python3">macOS / Linux</option><option value="py -3">Windows</option></select></label>
+</div>
+<ol>
+<li>将所选项目的路径替换到下面的命令中。项目目录应已存在。请在本页所在的解压目录打开终端，使用 Python 3.9 或更高版本。</li>
+</ol>
+<pre><code id="command"></code></pre>
+<div class="row"><small>再次运行只检查，不会覆盖旧版本。</small><button data-copy="command">复制命令</button></div>
+<ol start="2">
+<li>看到 11 条样例和 7 个 MCP 工具通过自检后，在该项目重新打开 Agent，确认技能列表中有 <code>tiwenjing-clickbait</code>。</li>
+<li>用上方的“复制提问”试一次。若答案中提到具体门槛和证据位置，接着可以换成自己的材料。</li>
+</ol>
+<details><summary>不用命令行，怎样手动放置？</summary>
+<p>若使用便携包，复制解压后包含 SKILL.md 的整个 tiwenjing-clickbait 文件夹。若使用源码包，复制 skills 下的同名文件夹。目标文件应位于项目内的下列位置。</p>
+<pre><code id="folder"></code></pre>
+<p>请勿合并覆盖已有同名文件夹。只读文档可以辅助判断，程序复算仍需 Python。手动复制没有执行安装自检。</p>
+</details>
+<details><summary>只想试用，或暂时没有 Agent？</summary>
+<p>页面里的结果是预先复算的演示。在本页所在目录运行下面的命令，可以重新计算合成示例。此命令不会安装技能。</p>
+<pre><code id="demo"></code></pre>
+</details>
+</div>
+</section>
+</main>
+<footer><span>仅供辅助判断，敏感材料先脱敏。</span><span>题文镜　·　0.4.0　·　MIT</span></footer>
+<script id="examples" type="application/json">{
+ "A": {
+  "title": "这款剪辑软件今天起全面免费",
+  "cover": "",
+  "content": "正文写着“从今天起，所有功能向全部用户免费开放，不再收取任何费用”。",
+  "I": false,
+  "M": false,
+  "label": "未构成标题党",
+  "CBI": 0.0
+ },
+ "B": {
+  "title": "这款剪辑软件今天起全面免费",
+  "cover": "",
+  "content": "正文写着“从今天起，新用户仅可免费试用七天，之后所有功能均需付费”。",
+  "I": false,
+  "M": true,
+  "label": "误导型",
+  "CBI": 85.0
+ },
+ "G": {
+  "title": "不转发就没有良心！这款剪辑软件今天起全面免费",
+  "cover": "",
+  "content": "",
+  "I": true,
+  "M": null,
+  "label": "标题党成立，分型待核 · 过度诱导成立，实质误导待核",
+  "CBI": null
+ },
+ "V": {
+  "title": "剪辑软件收费调整",
+  "cover": "封面中央写着“所有人永久免费”。",
+  "content": "00:42–00:45 口播“只有新用户可免费试用七天”。00:46–00:49 付款页写着“七天后每月 29 元”。",
+  "I": false,
+  "M": true,
+  "label": "误导型",
+  "CBI": 85.0
+ },
+ "P": {
+  "title": "这款软件怎么收费？",
+  "cover": "首图大字写着“永久免费”。",
+  "content": "第二张图下半部写着“新用户可试用七天，随后每月 29 元”。",
+  "I": false,
+  "M": true,
+  "label": "误导型",
+  "CBI": 85.0
+ }
+}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const examples=JSON.parse($('examples').textContent);
+const explain={
+ A:'正文明确覆盖全部用户和全部功能。这份材料支持标题里的免费承诺。',
+ B:'正文把“全面免费”限定成新用户七天试用。需要长期免费的人会因此改变选择。',
+ P:'首图承诺永久免费，第二张图下半部才写明每月 29 元。仅看标题这个问句，容易漏掉首图的承诺。',
+ V:'标题只说收费调整。封面承诺永久免费，口播和付款页却限定了试用人群、期限和后续月费。',
+ G:'标题用道德压力催人转发，足以确认过度诱导。没看到正文，收费情况仍然未知。'
+};
+const polarity=x=>x===null?'待核':x?'成立':'未构成';
+function show(id){
+ const r=examples[id], article=['A','B'].includes(id);
+ for(const button of document.querySelectorAll('[data-id]')){
+   const active=button.parentNode.id==='modes'&&article?'B':id;
+   button.setAttribute('aria-pressed',String(button.dataset.id===active));
+ }
+ $('swap').hidden=!article;
+ $('case').textContent='合成样例 '+id;
+ $('headline').textContent=r.title;
+ $('cover').hidden=!r.cover;
+ $('cover').textContent=r.cover||'';
+ $('source').textContent=({P:'图文内容',V:'视频摘录',G:'材料缺口'})[id]||'正文';
+ $('evidence').textContent=r.content||'仅有标题，未取得正文。';
+ $('label').textContent=id==='G'?'诱导成立，分型待核':r.label;
+ $('score').textContent=r.CBI===null?'完整指数待核':'标题党指数 '+r.CBI+' / 100';
+ $('why').textContent=explain[id];
+ $('i').textContent=polarity(r.I);
+ $('m').textContent=polarity(r.M);
+ $('prompt').textContent='使用 tiwenjing-clickbait 检查标题“'+r.title+'”。'+(r.cover||'')+(r.content||'只有标题。')+(id==='V'?'请标出冲突时间，并给我一句可直接替换的封面文案。':id==='G'?'请说明能判断什么，还缺什么。':'请告诉我实际费用、证据位置和未核项。');
+}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>show(b.dataset.id);
+function install(){
+ const name=$('host').value,py=$('os').value;
+ $('folder').textContent=({codex:'.agents',claude:'.claude',gemini:'.gemini'})[name]+'/skills/tiwenjing-clickbait/SKILL.md';
+ $('demo').textContent=py+' -B -S tools/install.py --demo';
+ $('command').textContent=py+' -B -S tools/install.py --project "'+(py==='python3'?'/路径/我的项目':'C:\\路径\\我的项目')+'" --host '+name;
+}
+$('host').onchange=$('os').onchange=install;
+for(const b of document.querySelectorAll('[data-copy]')){
+ const initial=b.textContent;
+ b.onclick=async()=>{
+   const element=$(b.dataset.copy);
+   try {await navigator.clipboard.writeText(element.textContent);b.textContent='已复制 ✓'}
+   catch {const range=document.createRange();range.selectNodeContents(element);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);b.textContent='已选中，请手动复制'}
+   clearTimeout(b.timer);b.timer=setTimeout(()=>b.textContent=initial,2600);
+ };
+}
+show('B');install();
+</script>
+</html>

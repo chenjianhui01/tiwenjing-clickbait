@@ -1,0 +1,23 @@
+tmp/
+.DS_Store
+
+__pycache__/
+*.py[cod]
+dist/
+.ruff_cache/
+.venv/
+research/landscape.md
+research/checks.md
+# Field notes contain third-party titles and locators. Distribute only the reviewed summary.
+evaluation/field/
+
+# Local host settings, project installs and private output
+.agents/
+.claude/
+.gemini/
+.codex/
+.mcp.json
+.env
+.env.*
+*.log
+/result.jsonl

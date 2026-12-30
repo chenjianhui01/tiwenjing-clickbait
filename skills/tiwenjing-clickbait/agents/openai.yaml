@@ -1,0 +1,7 @@
+interface:
+  display_name: "题文镜 · 标题党检测"
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#006C61"
+  short_description: "对照标题、封面与正文或视频证据，区分过度诱导和实质性误导"
+  default_prompt: "使用 $tiwenjing-clickbait 先告诉我实际答案和证据位置，再判断是否标题党，说明限制与未核项。"

@@ -1,0 +1,102 @@
+{
+  "total": 43,
+  "returned": 43,
+  "missing": [],
+  "overall": {
+    "known": 39,
+    "positive": 25,
+    "answered": 39,
+    "coverage": 1.0,
+    "true_positives": 25,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "unknown_positive": 0,
+    "recall_all": 1.0,
+    "precision": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "axes": {
+    "I": {
+      "known": 43,
+      "positive": 17,
+      "answered": 43,
+      "coverage": 1.0,
+      "true_positives": 17,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "unknown_positive": 0,
+      "recall_all": 1.0,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "M": {
+      "known": 38,
+      "positive": 16,
+      "answered": 38,
+      "coverage": 1.0,
+      "true_positives": 16,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "unknown_positive": 0,
+      "recall_all": 1.0,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "classification": {
+    "n": 38,
+    "conclusive": 38,
+    "matches": 38,
+    "coverage": 1.0,
+    "accuracy_all": 1.0,
+    "accuracy_when_conclusive": 1.0,
+    "kappa_conclusive": 1.0,
+    "macro_f1_supported": 1.0,
+    "classes": {
+      "未构成标题党": {
+        "support": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "诱导型": {
+        "support": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "误导型": {
+        "support": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "复合型": {
+        "support": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "false_positive_normal": 0.0
+  },
+  "unresolved": {
+    "n": 5,
+    "unsupported_answers": 0,
+    "agreement": 1.0
+  },
+  "strength": {
+    "n": 0,
+    "paired": 0,
+    "exact": null,
+    "adjacent": null,
+    "mae_paired": null,
+    "quadratic_kappa": null,
+    "crossing_rate": {
+      "2": null,
+      "3": null,
+      "4": null
+    }
+  },
+  "differences": []
+}

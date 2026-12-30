@@ -1,0 +1,11 @@
+{
+  "id": "demo-media",
+  "title": "剪辑软件收费调整",
+  "entry": "模拟推荐卡片",
+  "assets": [
+    {"id":"cover","kind":"image","stage":"display","path":"cover.png","region":[60,50,900,300],"ocr":"chi_sim"},
+    {"id":"screen","kind":"image","stage":"content","path":"price.png","ocr":"chi_sim"},
+    {"id":"speech","kind":"captions","stage":"content","path":"clip.vtt"},
+    {"id":"film","kind":"video","stage":"content","path":"demo.mp4","samples":3,"times_ms":[2300,4400],"scenes":true,"ocr":"chi_sim"}
+  ]
+}

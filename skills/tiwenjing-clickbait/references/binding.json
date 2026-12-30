@@ -1,0 +1,26 @@
+{
+  "id":"demo-av","version":"0.4","mode":"standard","entry":"课程题名",
+  "binding":{"work":"demo-av","entry":"课程题名","path":"lesson","strict":true},
+  "paths":{
+    "lesson":{"label":"课程","scope":"演示与附加资料"},
+    "demo":{"label":"演示","scope":"带声音观看","parent":"lesson"},
+    "extra":{"label":"附加资料","scope":"领取说明","parent":"lesson"}
+  },
+  "scope":{"display_complete":true,"content_complete":true,"sensory":"na","pending":[]},
+  "neutral":"演示导出图片","answer":"已演示导出，口述纠正了旧按钮名称。资料领取另有互动步骤。",
+  "sources":{
+    "T":{"work":"demo-av","entry":"课程题名","origin":"page","stage":"display","path":"lesson","at":"题名","quote":"演示导出图片","observed_at":"2026-01-01T01:00:00Z"},
+    "V":{"work":"demo-av","entry":"课程题名","origin":"visual","stage":"content","path":"demo","at":"00:05–00:09","quote":"示意图标为保存","observed_at":"2026-01-01T01:00:11Z","window":{"media":"clip","start_ms":5000,"end_ms":9000}},
+    "A":{"work":"demo-av","entry":"课程题名","origin":"audio","stage":"content","path":"demo","at":"00:06–00:08","quote":"此处应为导出","observed_at":"2026-01-01T01:00:12Z","window":{"media":"clip","start_ms":6000,"end_ms":8000},"correction":{"at":null,"reachable":true}},
+    "D":{"work":"demo-av","entry":"课程题名","origin":"visual","stage":"content","path":"demo","at":"00:15","quote":"选择导出并生成图片","observed_at":"2026-01-01T01:00:16Z"},
+    "E":{"work":"demo-av","entry":"课程题名","origin":"page","stage":"content","path":"extra","at":"资料说明","quote":"仅限留言截图后跳转领取","observed_at":"2026-01-01T01:00:20Z"}
+  },
+  "readings":[{"path":"lesson","signals":{}}],
+  "claims":{"export":{"text":"演示导出","importance":3,"path":"lesson","basis":"explicit","display":["T"],"evidence":["D"],"f":1}},
+  "issues":{},
+  "av_checks":{"label":{"path":"demo","audio":"A","picture":"V","relation":"conflict","target":"V","correction":"A","reason":"讲解明确纠正示意图中的名称，操作仍可完成"}},
+  "path_consumption":[
+    {"path":"demo","level":0,"refs":["D"],"reason":"直接演示"},
+    {"path":"extra","level":4,"refs":["E"],"reason":"指定领取路径主要要求互动跳转"}
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "before": {
+    "version": "0.3",
+    "id": "plan-1",
+    "entry": "模拟公告摘要",
+    "mode": "deep",
+    "scope": {
+      "display_complete": true,
+      "content_complete": true,
+      "sensory": "na",
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "项目组计划三月底前发布预览版"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文第 1 段",
+        "quote": "发布计划可能因测试延期。"
+      },
+      "X": {
+        "stage": "external",
+        "at": "模拟公告第一段",
+        "quote": "计划三月底前发布预览版，可能延期。"
+      }
+    },
+    "neutral": "项目组计划三月底前发布预览版",
+    "answer": "当时有计划，发布日期未承诺。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "p": {
+        "text": "已公布三月底前发布的计划",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "evidence": [
+          "B"
+        ],
+        "basis": "explicit",
+        "f": 1
+      }
+    },
+    "issues": {},
+    "verification": {
+      "published": "2026-02-01T08:00:00+08:00",
+      "as_of": "2026-02-02T10:00:00+08:00",
+      "origins": {
+        "X": {
+          "url": "https://example.org/plan",
+          "publisher": "模拟项目组",
+          "source_type": "S02",
+          "root": "计划原件",
+          "published": "2026-02-01T08:00:00+08:00",
+          "retrieved": "2026-02-01T08:00:00+08:00",
+          "layer": "L0"
+        }
+      },
+      "checks": {
+        "p": {
+          "internal": "A",
+          "obligation": "E2",
+          "reason": "模拟原声明已经对照，计划保留了不确定性",
+          "links": {
+            "X": {
+              "direction": "support",
+              "same_scope": true,
+              "sufficient": true,
+              "reason": "日期和产品一致",
+              "quality": [
+                4,
+                4,
+                4,
+                "N/A",
+                4,
+                4
+              ]
+            }
+          },
+          "promise": "EC05"
+        }
+      },
+      "forecasts": {
+        "p": {
+          "kind": "P04",
+          "condition": "测试通过",
+          "criterion": "预览版在截止前公开可下载",
+          "due": "2026-03-31T23:59:59+08:00",
+          "displayed": 2,
+          "original": 2,
+          "source": "X"
+        }
+      }
+    }
+  },
+  "after": {
+    "version": "0.3",
+    "id": "plan-1",
+    "entry": "模拟公告摘要",
+    "mode": "deep",
+    "scope": {
+      "display_complete": true,
+      "content_complete": true,
+      "sensory": "na",
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "项目组计划三月底前发布预览版"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文第 1 段",
+        "quote": "发布计划可能因测试延期。"
+      },
+      "X": {
+        "stage": "external",
+        "at": "模拟公告第一段",
+        "quote": "计划三月底前发布预览版，可能延期。"
+      },
+      "Y": {
+        "stage": "external",
+        "at": "模拟后续公告",
+        "quote": "测试如期完成，但因发布安排调整未能在三月发布。"
+      }
+    },
+    "neutral": "项目组计划三月底前发布预览版",
+    "answer": "当时有计划，发布日期未承诺。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "p": {
+        "text": "已公布三月底前发布的计划",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "evidence": [
+          "B"
+        ],
+        "basis": "explicit",
+        "f": 1
+      }
+    },
+    "issues": {},
+    "verification": {
+      "published": "2026-02-01T08:00:00+08:00",
+      "as_of": "2026-04-01T10:00:00+08:00",
+      "origins": {
+        "X": {
+          "url": "https://example.org/plan",
+          "publisher": "模拟项目组",
+          "source_type": "S02",
+          "root": "计划原件",
+          "published": "2026-02-01T08:00:00+08:00",
+          "retrieved": "2026-02-01T08:00:00+08:00",
+          "layer": "L0"
+        },
+        "Y": {
+          "url": "https://example.org/outcome",
+          "publisher": "模拟项目组",
+          "source_type": "S02",
+          "root": "到期后原件",
+          "published": "2026-04-01T10:00:00+08:00",
+          "retrieved": "2026-04-01T10:00:00+08:00",
+          "layer": "L0"
+        }
+      },
+      "checks": {
+        "p": {
+          "internal": "A",
+          "obligation": "E2",
+          "reason": "模拟原声明已经对照，计划保留了不确定性",
+          "links": {
+            "X": {
+              "direction": "support",
+              "same_scope": true,
+              "sufficient": true,
+              "reason": "日期和产品一致",
+              "quality": [
+                4,
+                4,
+                4,
+                "N/A",
+                4,
+                4
+              ]
+            }
+          },
+          "promise": "EC05"
+        }
+      },
+      "forecasts": {
+        "p": {
+          "kind": "P04",
+          "condition": "测试通过",
+          "criterion": "预览版在截止前公开可下载",
+          "due": "2026-03-31T23:59:59+08:00",
+          "displayed": 2,
+          "original": 2,
+          "source": "X",
+          "resolution": {
+            "outcome": "missed",
+            "refs": [
+              "Y"
+            ],
+            "reason": "已到期，主办方确认延期"
+          }
+        }
+      }
+    }
+  }
+}

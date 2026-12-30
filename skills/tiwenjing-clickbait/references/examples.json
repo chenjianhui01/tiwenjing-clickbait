@@ -1,0 +1,699 @@
+[
+  {
+    "version": "0.2",
+    "id": "A",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "这款剪辑软件今天起全面免费"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "从今天起，所有功能向全部用户免费开放，不再收取任何费用。"
+      }
+    },
+    "neutral": "这款剪辑软件今天起全面免费",
+    "answer": "从今天起，所有功能向全部用户免费开放，不再收取任何费用。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "全部用户免费",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 1,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {}
+  },
+  {
+    "version": "0.2",
+    "id": "B",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "这款剪辑软件今天起全面免费"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "从今天起，新用户仅可免费试用七天，之后所有功能均需付费。"
+      }
+    },
+    "neutral": "这款剪辑软件今天起全面免费",
+    "answer": "从今天起，新用户仅可免费试用七天，之后所有功能均需付费。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "全部用户免费",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 0,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {
+      "price": {
+        "claims": [
+          "cost"
+        ],
+        "refs": [
+          "B"
+        ],
+        "kind": "conflict",
+        "deviation": 4,
+        "impact": {
+          "J3": 3
+        },
+        "reason": "试用后必须付费，核心免费条件被推翻",
+        "correction": "新用户免费试用七天，之后收费",
+        "core_effect": "试用后必须付费，核心免费条件被推翻"
+      }
+    }
+  },
+  {
+    "version": "0.2",
+    "id": "C",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "震惊！这款剪辑软件竟然彻底免费了！"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "从今天起，所有功能向全部用户免费开放，不再收取任何费用。"
+      }
+    },
+    "neutral": "这款剪辑软件彻底免费了",
+    "answer": "从今天起，所有功能向全部用户免费开放，不再收取任何费用。",
+    "readings": [
+      {
+        "signals": {
+          "IM02": {
+            "anchor": "emphasis",
+            "refs": [
+              "T"
+            ],
+            "reason": "震惊与竟然强化同一情绪。价格变化可以引发惊讶，未见群体情绪放大。"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "全部用户免费",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 1,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {}
+  },
+  {
+    "version": "0.2",
+    "id": "D",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "这款剪辑软件收费标准调整"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "新用户可免费试用七天，之后每月收费十元。"
+      }
+    },
+    "neutral": "这款剪辑软件收费标准调整",
+    "answer": "新用户可免费试用七天，之后每月收费十元。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "收费规则变化",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 1,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {}
+  },
+  {
+    "version": "0.2",
+    "id": "E",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "不转发就没有良心！这款剪辑软件今天起全面免费"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "从今天起，所有功能向全部用户免费开放，不再收取任何费用。"
+      }
+    },
+    "neutral": "作者将不转发与缺乏良心挂钩，并称剪辑软件今天起全面免费。",
+    "answer": "从今天起，所有功能向全部用户免费开放，不再收取任何费用。",
+    "readings": [
+      {
+        "signals": {
+          "IM08": {
+            "anchor": "condemn",
+            "refs": [
+              "T"
+            ],
+            "reason": "直接把不转发等同于没有良心，确认是入口自身的行动要求。",
+            "standalone": true
+          }
+        }
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "全部用户免费",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 1,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {}
+  },
+  {
+    "version": "0.2",
+    "id": "F",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "不转发就没有良心！这款剪辑软件今天起全面免费"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "从今天起，新用户仅可免费试用七天，之后所有功能均需付费。"
+      }
+    },
+    "neutral": "作者将不转发与缺乏良心挂钩，并称剪辑软件今天起全面免费。",
+    "answer": "从今天起，新用户仅可免费试用七天，之后所有功能均需付费。",
+    "readings": [
+      {
+        "signals": {
+          "IM08": {
+            "anchor": "condemn",
+            "refs": [
+              "T"
+            ],
+            "reason": "直接把不转发等同于没有良心，确认是入口自身的行动要求。",
+            "standalone": true
+          }
+        }
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "全部用户免费",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 0,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {
+      "price": {
+        "claims": [
+          "cost"
+        ],
+        "refs": [
+          "B"
+        ],
+        "kind": "conflict",
+        "deviation": 4,
+        "impact": {
+          "J3": 3
+        },
+        "reason": "试用后必须付费，核心免费条件被推翻",
+        "correction": "新用户免费试用七天，之后收费",
+        "core_effect": "试用后必须付费，核心免费条件被推翻"
+      }
+    }
+  },
+  {
+    "version": "0.2",
+    "id": "G",
+    "entry": "原作",
+    "mode": "quick",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": false,
+      "pending": [
+        {
+          "axis": "M",
+          "state": "missing",
+          "reason": "未取得正文"
+        }
+      ]
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "不转发就没有良心！这款剪辑软件今天起全面免费"
+      }
+    },
+    "neutral": "作者将不转发与缺乏良心挂钩，并称剪辑软件今天起全面免费。",
+    "answer": "正文未取得",
+    "readings": [
+      {
+        "signals": {
+          "IM08": {
+            "anchor": "condemn",
+            "refs": [
+              "T"
+            ],
+            "reason": "直接把不转发等同于没有良心，确认是入口自身的行动要求。",
+            "standalone": true
+          }
+        }
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "全部用户免费",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": null
+      }
+    },
+    "issues": {}
+  },
+  {
+    "version": "0.2",
+    "id": "H",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "10 款免费工具"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "逐项核完，七款免费，三款仅付费。"
+      }
+    },
+    "neutral": "10 款免费工具",
+    "answer": "逐项核完，七款免费，三款仅付费。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "list": {
+        "text": "至少十款免费工具",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": null,
+        "evidence": [
+          "B"
+        ],
+        "count": {
+          "total": 10,
+          "valid": 7,
+          "unknown": 0
+        }
+      }
+    },
+    "issues": {
+      "count": {
+        "claims": [
+          "list"
+        ],
+        "refs": [
+          "B"
+        ],
+        "kind": "conflict",
+        "deviation": 2,
+        "impact": {
+          "J5": 2
+        },
+        "reason": "三款不符合要求，其余七款仍可用于选型",
+        "correction": "7 款免费工具和 3 款付费工具"
+      }
+    }
+  },
+  {
+    "version": "0.2",
+    "id": "J",
+    "entry": "原作",
+    "mode": "standard",
+    "scope": {
+      "sensory": "na",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "100 元硬预算内装好整机，含电源与转接器"
+      },
+      "B": {
+        "stage": "content",
+        "at": "正文",
+        "quote": "标价 85 元，不含必需的 9 元转接器和 8 元电源。"
+      }
+    },
+    "neutral": "100 元硬预算内装好整机，含电源与转接器",
+    "answer": "标价 85 元，不含必需的 9 元转接器和 8 元电源。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "kit": {
+        "text": "全套含配件且预算内",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 0,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {
+      "power": {
+        "claims": [
+          "kit"
+        ],
+        "refs": [
+          "B"
+        ],
+        "kind": "conflict",
+        "deviation": 2,
+        "impact": {
+          "J3": 2
+        },
+        "reason": "必需电源另付八元",
+        "correction": "补列电源 8 元"
+      },
+      "adapter": {
+        "claims": [
+          "kit"
+        ],
+        "refs": [
+          "B"
+        ],
+        "kind": "conflict",
+        "deviation": 2,
+        "impact": {
+          "J3": 2
+        },
+        "reason": "转接器必须单独购入",
+        "correction": "补列转接器 9 元"
+      }
+    },
+    "joint": {
+      "budget": {
+        "goal": "kit",
+        "deviation": 4,
+        "core_effect": "85+8+9=102，按承诺硬预算无法完成装机",
+        "remove": {
+          "power": "只漏转接器为 94 元，仍在预算内",
+          "adapter": "只漏电源为 93 元，仍在预算内"
+        }
+      }
+    }
+  },
+  {
+    "version": "0.2",
+    "id": "V",
+    "entry": "模拟视频推荐卡片",
+    "mode": "standard",
+    "scope": {
+      "sensory": "checked",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "剪辑软件收费调整"
+      },
+      "B": {
+        "stage": "content",
+        "at": "00:42–00:45 口播",
+        "quote": "只有新用户可免费试用七天"
+      },
+      "C": {
+        "stage": "display",
+        "at": "封面中央",
+        "quote": "所有人永久免费"
+      },
+      "P": {
+        "stage": "content",
+        "at": "00:46–00:49 付款页",
+        "quote": "七天后每月 29 元"
+      }
+    },
+    "neutral": "收费调整，封面承诺所有人永久免费。",
+    "answer": "只有新用户可免费试用七天，随后每月 29 元。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "cost": {
+        "text": "所有人永久免费",
+        "importance": 3,
+        "display": [
+          "C"
+        ],
+        "basis": "explicit",
+        "f": 0,
+        "evidence": [
+          "P"
+        ]
+      }
+    },
+    "issues": {
+      "cost": {
+        "claims": [
+          "cost"
+        ],
+        "refs": [
+          "P"
+        ],
+        "kind": "conflict",
+        "deviation": 4,
+        "impact": {
+          "J3": 3
+        },
+        "reason": "同套餐新用户试用后强制收费，永久权益落空",
+        "correction": "新用户试用七天，随后每月 29 元",
+        "core_effect": "同套餐新用户试用后强制收费，永久权益落空"
+      }
+    }
+  },
+  {
+    "version": "0.2",
+    "id": "P",
+    "entry": "模拟双图笔记",
+    "mode": "standard",
+    "scope": {
+      "sensory": "checked",
+      "display_complete": true,
+      "content_complete": true,
+      "pending": []
+    },
+    "sources": {
+      "T": {
+        "stage": "display",
+        "at": "标题",
+        "quote": "这款软件怎么收费？"
+      },
+      "B": {
+        "stage": "content",
+        "at": "第二张图下半部",
+        "quote": "新用户可试用七天，随后每月 29 元。"
+      },
+      "C": {
+        "stage": "display",
+        "at": "首图大字",
+        "quote": "永久免费"
+      }
+    },
+    "neutral": "标题询问价格，首图宣称永久免费。",
+    "answer": "新用户可试用七天，随后每月 29 元。",
+    "readings": [
+      {
+        "signals": {}
+      }
+    ],
+    "claims": {
+      "question": {
+        "text": "回答收费问题",
+        "importance": 3,
+        "display": [
+          "T"
+        ],
+        "basis": "explicit",
+        "f": 1,
+        "evidence": [
+          "B"
+        ]
+      },
+      "free": {
+        "text": "永久免费",
+        "importance": 3,
+        "display": [
+          "C"
+        ],
+        "basis": "explicit",
+        "f": 0,
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "issues": {
+      "cost": {
+        "claims": [
+          "free"
+        ],
+        "refs": [
+          "B"
+        ],
+        "kind": "conflict",
+        "deviation": 4,
+        "impact": {
+          "J3": 3
+        },
+        "reason": "图二明确转付费，首图承诺落空",
+        "correction": "新用户试用七天，之后每月 29 元",
+        "core_effect": "图二明确转付费，首图承诺落空"
+      }
+    }
+  }
+]

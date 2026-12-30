@@ -1,0 +1,108 @@
+{
+  "total": 159,
+  "returned": 159,
+  "missing": [],
+  "overall": {
+    "known": 102,
+    "positive": 67,
+    "answered": 102,
+    "coverage": 1.0,
+    "true_positives": 67,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "unknown_positive": 0,
+    "recall_all": 1.0,
+    "precision": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "axes": {
+    "I": {
+      "known": 114,
+      "positive": 42,
+      "answered": 114,
+      "coverage": 1.0,
+      "true_positives": 42,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "unknown_positive": 0,
+      "recall_all": 1.0,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "M": {
+      "known": 102,
+      "positive": 46,
+      "answered": 102,
+      "coverage": 1.0,
+      "true_positives": 46,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "unknown_positive": 0,
+      "recall_all": 1.0,
+      "precision": 1.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "classification": {
+    "n": 102,
+    "conclusive": 102,
+    "matches": 102,
+    "coverage": 1.0,
+    "accuracy_all": 1.0,
+    "accuracy_when_conclusive": 1.0,
+    "kappa_conclusive": 1.0,
+    "macro_f1_supported": 1.0,
+    "classes": {
+      "未构成标题党": {
+        "support": 35,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "诱导型": {
+        "support": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "误导型": {
+        "support": 25,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "复合型": {
+        "support": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "false_positive_normal": 0.0
+  },
+  "unresolved": {
+    "n": 12,
+    "unsupported_answers": 0,
+    "agreement": 1.0
+  },
+  "strength": {
+    "n": 45,
+    "paired": 45,
+    "exact": 0.97778,
+    "adjacent": 1.0,
+    "mae_paired": 0.02222,
+    "quadratic_kappa": 0.99448,
+    "crossing_rate": {
+      "2": 0.02222,
+      "3": 0.0,
+      "4": 0.0
+    }
+  },
+  "differences": [
+    {
+      "id": "195014e49e72",
+      "expected": 2,
+      "actual": 1
+    }
+  ]
+}
