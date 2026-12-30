@@ -4,40 +4,102 @@
 
 点击前看到的承诺，和点进去实际得到的内容，差在哪里？题文镜让 Agent 对照标题、封面、正文和视频，**先给答案和证据位置，再分别判断过度诱导与实质误导**。
 
-**v0.4.0 · MIT**　[快速试用](#先试一次) · [安装与排错](docs/release.md) · [复制提问](docs/examples/try.md) · [接入 MCP](docs/release.md#skill-与-mcp) · [验证和局限](docs/validation.md) · [版本记录](CHANGELOG.md)
+**[v0.4.0 下载](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.0) · MIT**　[复制给 Agent](#复制给-agent-安装) · [一条命令安装](#一条命令安装) · [试用](#先试一次) · [安装与排错](docs/release.md) · [版本记录](CHANGELOG.md)
 
-**用上图的合成案例试试**
+## 复制给 Agent 安装
 
-> 使用 $tiwenjing-clickbait 检查这段视频摘录。标题是“剪辑软件收费调整”，封面写“所有人永久免费”，00:42 口播说只有新用户能试用七天，00:46 付款页写着之后每月 29 元。值得点进去吗？发布前怎么改？
+**推荐先装到当前项目。** 在目标项目里打开 Agent，复制下面整段发给它。Agent 需要能联网、运行命令和写入项目目录。
 
-**示例回答**　如果你要找的是长期免费软件，可以跳过。00:42 口播限定了人群和期限，00:46 付款页确认了月费。标题可以保留，封面有实质误导。建议改成“新用户试用 7 天，之后 29 元/月”。仅核对了所给片段，无法评价全片。
+```text
+请只在当前项目安装题文镜 v0.4.0。
+https://github.com/chenjianhui01/tiwenjing-clickbait
+按首页说明，选择当前 Agent 的命令。
+若已有副本，请勿覆盖或重复安装。
+检查技能列表，复算 11 条内置样例。
+告诉我调用方式和验证结果，列出未验证项。
+```
+
+<details>
+<summary><strong>想在多个项目使用？展开复制全局安装提示词</strong></summary>
+
+```text
+请为当前 Agent 全局安装题文镜 v0.4.0。
+https://github.com/chenjianhui01/tiwenjing-clickbait
+按首页说明装到当前用户目录，不改项目文件。
+检查已有副本，避免覆盖或重复安装。
+在另一个空项目检查技能列表，复算 11 条样例。
+告诉我调用方式和验证结果，列出未验证项。
+```
+
+</details>
+
+## 一条命令安装
+
+如果已让 Agent 安装，可以跳过本节。手动运行 `npx skills` 需要 Node.js、npx 和 Git。**按宿主和范围只选一条**。命令会跳过安装确认，已有副本请先看[更新与移除](docs/release.md#更新与移除)。
+
+**Codex · 当前项目**　先进入要使用题文镜的项目根目录。
+
+```sh
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a codex -y
+```
+
+**Codex · 全局**　加上 `-g`，当前用户的多个项目可用。
+
+```sh
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a codex -g -y
+```
+
+<details>
+<summary><strong>Claude Code 安装命令</strong></summary>
+
+当前项目
+
+```sh
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a claude-code -y
+```
+
+全局
+
+```sh
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a claude-code -g -y
+```
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI 安装命令</strong></summary>
+
+当前项目
+
+```sh
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a gemini-cli -y
+```
+
+全局
+
+```sh
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a gemini-cli -g -y
+```
+
+</details>
+
+Codex 和 Gemini CLI 共用 `.agents/skills`，同一范围通常只装一次。没有 Node.js 可以用 [Python 项目安装](docs/release.md#项目安装)。[其他安装方式、目录和排错](docs/release.md#安装范围) · [接入本地 MCP](docs/release.md#skill-与-mcp)
 
 ## 先试一次
 
-只想试用，选 `tiwenjing-clickbait-0.4.0.zip`。需要查看源码和测试，选 `tiwenjing-clickbait-0.4.0-source.zip`。任选一个解压，**双击 [START.html](START.html)**。切换正文、图文、视频和只有标题的样例，复制一个问题试用。仓库网页可能只显示源码，请在本地打开。页面展示内置结果，无需联网或安装 Python。
+重开项目或新会话，确认技能列表里有 `tiwenjing-clickbait`。Codex 可选 `$tiwenjing-clickbait`，Claude Code 可输入 `/tiwenjing-clickbait`。试着把这个合成案例发给 Agent。
 
-如果已有 Python 3.9+，在含 START.html 的目录运行下面的命令即可重新计算示例。只用标准库。
-
-```sh
-python3 -B -S tools/install.py --demo
+```text
+请用 tiwenjing-clickbait 检查这段视频摘录。
+标题是“剪辑软件收费调整”，封面写“所有人永久免费”。
+00:42 口播说只有新用户能试用七天。
+00:46 付款页写着之后每月 29 元。
+我想长期免费用，值得点进去吗？请指出证据和需要修改的地方。
 ```
 
-## 接到你的 Agent
+**预期回答**　可以跳过。00:42 的口播限定了人群和期限，00:46 的付款页确认了月费。标题可以保留，封面有实质误导，建议改为“新用户试用 7 天，之后 29 元/月”。仅核对了所给片段。
 
-技能列表中显示为“题文镜 · 标题党检测”，调用名为 `tiwenjing-clickbait`。从旧版升级请先看[迁移说明](docs/release.md#更新与移除)。用已有的模型读材料，无需再配模型密钥。把路径改为你平时用 Agent 打开的**已有项目**，选一条命令。Windows 可将 `python3` 换成 `py -3`。
-
-```sh
-# Codex
-python3 -B -S tools/install.py --project "/路径/我的项目" --host codex
-
-# Claude Code
-python3 -B -S tools/install.py --project "/路径/我的项目" --host claude
-
-# Gemini CLI
-python3 -B -S tools/install.py --project "/路径/我的项目" --host gemini
-```
-
-看到 11 条样例、7 个 MCP 工具通过自检后，重新打开目标项目，检查技能列表。只在该项目放置副本，重复执行仅核验。也可以[手动复制或接入 MCP](docs/release.md)。不需要两种方式都装。
+题文镜沿用 Agent 的模型，无需另配模型密钥。[复算 11 条样例](docs/release.md#确认安装效果)需要 Python 3.9+。只想看效果，可以下载[便携包](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/download/v0.4.0/tiwenjing-clickbait-0.4.0.zip)，解压后双击 [START.html](START.html)，离线切换内置案例。
 
 ## 用自己的材料试试
 
@@ -80,6 +142,6 @@ Agent 负责理解内容。CLI 和本地 MCP 用于证据整理、校验及复�
 
 [最近一轮真实样本盲测](docs/validation.md#phase-10)覆盖 18 个入口。两位判读者在 9 个入口上都完成了双轴判断且结论一致，8 个共同保留待核，另 1 个仅一方判完。样本有限，适合辅助阅读和复核，不建议用单次结果直接处罚或作出消费决定。
 
-v0.4.0 已完成[本地安装、打包与回归验证](docs/validation.md#v040)，沿用既有评分规则。下一步优先补充完整领取路径、真实音画冲突和独立读者标注。欢迎用[脱敏的最小对照案例](.github/ISSUE_TEMPLATE/judgment.md)反馈误判或漏判。
+[v0.4.0](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.0) 已通过[打包与回归验证](docs/validation.md#v040)，并完成三种宿主的[项目级与全局安装验证](docs/validation.md#安装验证)。下一步优先补充完整领取路径、真实音画冲突和独立读者标注。欢迎用[脱敏的最小对照案例](.github/ISSUE_TEMPLATE/judgment.md)反馈误判或漏判。
 
 [设计与检测规范](docs/README.md) · [历史进度](docs/history.md) · [开发与贡献](CONTRIBUTING.md) · [隐私与安全](SECURITY.md) · [MIT 许可](LICENSE)

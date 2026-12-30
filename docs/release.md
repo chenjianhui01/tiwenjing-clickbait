@@ -4,6 +4,35 @@
 
 “题文镜”是显示名称。Skill、安装目录和 MCP 服务统一使用 `tiwenjing-clickbait`。若使用过早期本地包，先看[更新与移除](#更新与移除)。
 
+## 安装范围
+
+先看首页的[安装提示词](../README.md#复制给-agent-安装)或[一条命令安装](../README.md#一条命令安装)。第一次用建议选项目级。需要跨项目复用时选全局，仅作用于当前用户。两种范围选一个即可。
+
+| 使用 [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 安装 | 项目级，在项目根目录执行 | 全局，加 `-g` |
+|---|---|---|
+| Codex 和 Gemini CLI | `.agents/skills/tiwenjing-clickbait` | `~/.agents/skills/tiwenjing-clickbait` |
+| Claude Code | `.claude/skills/tiwenjing-clickbait` | `~/.claude/skills/tiwenjing-clickbait` |
+
+- `~` 表示用户主目录。支持共享技能目录的其他宿主也可能看到同一份技能。`-a` 指定安装目标，不限制其他宿主读取。项目级安装会生成或更新 `skills-lock.json`，提交前请检查改动。
+- 首页命令固定使用安装工具 `skills@1.13.1` 和题文镜标签 `@v0.4.0`。第一个 `-y` 同意 npx 运行工具，末尾的 `-y` 跳过技能安装确认。想逐步确认可以去掉这两个参数。
+- 没装 Node.js 或 Git 时，可下载 [v0.4.0 附件](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.0)，用 [Python 安装器](#项目安装)安装到项目。安装完成会自动自检。`--project` 只接受已有项目目录，请勿把主目录当作全局安装目标。
+- 只需要 Skill 时，无需注册 MCP。需要其他程序调用工具时，再看 [MCP 配置](#skill-与-mcp)。
+
+## 确认安装效果
+
+**第一步，确认能发现。** 重开项目，在 Codex 的技能列表、Claude Code 的斜杠命令或 Gemini CLI 的 `gemini skills list` 中找 `tiwenjing-clickbait`。全局安装后再打开另一个没有项目副本的目录检查一次。在 Gemini CLI 中，未信任的项目可能跳过项目技能，先核实项目来源，再按[目录信任说明](https://geminicli.com/docs/cli/trusted-folders/)处理。
+
+**第二步，确认能运行。** 在上表中对应的技能目录内运行以下命令。先确认当前目录有 `SKILL.md`、`scripts` 和 `references`。需要 Python 3.9+，Windows 可把 `python3` 换成 `py -3`。
+
+```sh
+python3 -B -S scripts/detector.py --version
+python3 -B -S scripts/detector.py review --triage references/examples.json
+```
+
+应显示 `0.4.0`，随后输出 11 行记录，A 的 CBI 为 0，B 为 85。npx 只安装技能目录，不包含 ZIP 中的 `START.html` 和 `tools/install.py`。请勿用 ZIP 安装器的 `--check` 检查 npx 副本。
+
+**第三步，确认会调用。** 发送[首页案例](../README.md#先试一次)，检查答复是否引用具体时间点并区分标题和封面。命令行复算只验证程序运行。处理链接、音频和视频仍取决于宿主能否获取和理解材料。
+
 ## 应该选哪个包
 
 | 拿到的文件 | 解压后进入 | 适合 |
@@ -16,6 +45,8 @@
 如已拿到两个包和 SHA256SUMS，在这三个文件所在目录运行 `shasum -a 256 -c SHA256SUMS`。Windows PowerShell 可用 `Get-FileHash *.zip -Algorithm SHA256` 对照清单。校验值只能核对文件内容，请另行确认来源可信。
 
 ## 项目安装
+
+本节使用 ZIP 自带的 Python 安装器，已用 npx 安装的用户可以跳过。Gemini CLI 在这里使用 `.gemini/skills`，而 npx 使用共享目录 `.agents/skills`。
 
 在解压后含 START.html 的目录打开终端。先用 `python3 --version` 确认版本，Windows 安装了 Python 启动器时可用 `py -3 --version`。只想试用可以先执行 `python3 -B -S tools/install.py --demo`。
 
@@ -49,6 +80,14 @@ Gemini CLI 也能从 .agents/skills 发现技能。与 Codex 共用工作区时�
 
 ### 更新与移除
 
+**用 npx 安装的副本。** 先确认安装范围并备份本地修改。移除时，在原项目根目录运行下面的交互命令，选择要移除的宿主。移除全局副本时在命令末尾加 `-g`。Codex 与 Gemini CLI 可能共用同一目录，删除前确认没有其他宿主在用。升级时先读[版本记录](../CHANGELOG.md)，再按目标版本的说明安装。不要混用两套安装器覆盖同一目录。
+
+```sh
+npx skills@1.13.1 remove tiwenjing-clickbait
+```
+
+**用 ZIP 安装的副本。** 按以下步骤更新或移除。
+
 **从 rc.7 或更早版本迁移。** 原目录名为 `clickbait-detector`。先核实是自己安装的题文镜，避免误动同名的其他工具。新安装器不会覆盖旧目录，两份并存可能让宿主重复发现技能。请按下列步骤迁移，并把保存的提问更新为 `$tiwenjing-clickbait`。手动配置过 MCP 时，将服务键和启动路径同时换成[新配置](#skill-与-mcp)，停用旧配置后重启宿主。七个 `clickbait_*` 工具名保持不变。
 
 1. 在独立目录解压新版本，保留旧包。用新包运行下面的 --dest、--check 验证临时副本。不要混合新旧文件。
@@ -68,10 +107,11 @@ python3 -B -S tools/install.py --check ../try/tiwenjing-clickbait
 
 | 现象 | 怎么处理 |
 |---|---|
-| 找不到 tools/install.py | 先解压，进入与 START.html 同级的目录。不能在 ZIP 内运行 |
+| 找不到 tools/install.py | npx 安装请按[技能目录验证](#确认安装效果)。使用 ZIP 时先解压，进入与 START.html 同级的目录 |
 | 目标不存在或路径有链接 | 确认工作项目已存在，使用独立的普通目录，路径含空格时保留引号 |
+| npx 找不到或拉取失败 | 检查 Node.js、npx、Git 和网络。也可改用 ZIP 安装到项目 |
 | 版本不一致、文件多出或缺失 | 安装器不会合并。先备份自己的文件，按上面的更新步骤处理。使用 Python 命令时保留 -B，避免生成缓存文件 |
-| 本地自检通过，Agent 看不到 | 检查打开的项目、宿主选项、技能层级和宿主的启用设置。重开会话，确认没有同名旧副本 |
+| 本地自检通过，Agent 看不到 | 旧版 Gemini CLI 如没有 skills 子命令，先核对宿主版本。检查打开的项目、宿主选项、技能层级和宿主的启用设置。重开会话，确认没有同名旧副本 |
 | 只输出 JSON 或报记录缺字段 | 把原始材料交给 Agent。review 用于复算已标注记录。多条输入按行输出 |
 | 看到 version 为 0.2 | 示例记录可以使用旧协议。安装器的 version 才是安装版本 |
 | 结果有成立却没分数 | 已确认的一轴足以成立，另一轴或关键证据仍待核。保留提示和区间 |
