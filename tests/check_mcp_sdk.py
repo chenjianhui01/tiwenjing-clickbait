@@ -15,7 +15,9 @@ async def check(path):
         return json.loads((path / "references" / name).read_text(encoding="utf8"))
 
     params = StdioServerParameters(
-        command=sys.executable, args=["-B", "-S", str(path / "scripts/mcp_server.py")]
+        command=sys.executable,
+        env={"TIWENJING_OFFLINE": "1"},
+        args=["-B", "-S", str(path / "scripts/mcp_server.py")],
     )
     async with stdio_client(params) as (reader, writer), ClientSession(reader, writer) as session:
         init = await session.initialize()

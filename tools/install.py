@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -39,6 +40,7 @@ FILES = (
     "scripts/provenance.py",
     "scripts/review.py",
     "scripts/verification.py",
+    "scripts/updates.py",
 )
 RUNTIME_FLAGS = ["-E", "-B", "-S", "-X", "utf8"]
 
@@ -115,7 +117,13 @@ def check(target):
 
     def run(args, data=None):
         return subprocess.run(
-            args, cwd=target, input=data, capture_output=True, check=True, timeout=20
+            args,
+            cwd=target,
+            input=data,
+            capture_output=True,
+            check=True,
+            timeout=20,
+            env=dict(os.environ, TIWENJING_OFFLINE="1"),
         ).stdout
 
     version = run([*cli, "--version"]).decode().strip()

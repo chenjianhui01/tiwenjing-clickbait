@@ -1,6 +1,6 @@
 # 题文镜 · 设计与检测规范
 
-**v0.4.0** · [版本验证](validation.md#v040) · [检测步骤](#一页判定要点)
+**v0.4.1** · [版本验证](validation.md#v041) · [检测步骤](#一页判定要点)
 
 先看[安装与排错](release.md)、[使用示例](examples/try.md)和[版本记录](../CHANGELOG.md)。
 

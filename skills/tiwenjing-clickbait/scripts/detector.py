@@ -254,6 +254,15 @@ def main():
     view = "compact" if args.compact else "audit" if args.audit else args.audience or "full"
     if (args.brief or view != "full") and args.action != "review":
         parser.error("output views are only available for review")
+    # Never read a confirmation from evidence, JSONL, a pipe or a redirected job.
+    if (
+        args.path != "-"
+        and not args.jsonl
+        and all(s.isatty() for s in (sys.stdin, sys.stdout, sys.stderr))
+    ):
+        from updates import interactive
+
+        interactive()
     errors = count = 0
 
     def report(location, message, row=None):

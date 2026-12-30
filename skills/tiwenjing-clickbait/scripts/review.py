@@ -7,7 +7,7 @@ from induction import ANCHORS, classify, score
 VERSION = "0.3"
 LEGACY_VERSION = "0.2"
 NEXT_VERSION = "0.4"
-RELEASE = "0.4.0"
+RELEASE = "0.4.1"
 MATRIX = ((0, 0, 0), (5, 10, 15), (15, 30, 45), (30, 50, 70), (40, 65, 85))
 BANDS = ((0, 0), (1, 29), (30, 59), (60, 100))
 LABELS = {

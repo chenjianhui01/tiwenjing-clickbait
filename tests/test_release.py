@@ -1,6 +1,7 @@
 """Release gates for the public, source-only and portable packages."""
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -165,6 +166,7 @@ class Release(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, "-E", "-B", "-S", str(path / "scripts/mcp_server.py")],
             input=data,
+            env=dict(os.environ, TIWENJING_OFFLINE="1"),
             text=True,
             capture_output=True,
             timeout=10,

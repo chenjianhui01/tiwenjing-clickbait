@@ -4,14 +4,14 @@
 
 点击前看到的承诺，和点进去实际得到的内容，差在哪里？题文镜让 Agent 对照标题、封面、正文和视频，**先给答案和证据位置，再分别判断过度诱导与实质误导**。
 
-**[v0.4.0 下载](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.0) · MIT**　[复制给 Agent](#复制给-agent-安装) · [一条命令安装](#一条命令安装) · [试用](#先试一次) · [安装与排错](docs/release.md) · [版本记录](CHANGELOG.md)
+**[v0.4.1 下载](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.1) · MIT**　[复制给 Agent](#复制给-agent-安装) · [一条命令安装](#一条命令安装) · [检查更新](#检查更新) · [试用](#先试一次) · [安装与排错](docs/release.md) · [版本记录](CHANGELOG.md)
 
 ## 复制给 Agent 安装
 
 **推荐先装到当前项目。** 在目标项目里打开 Agent，复制下面整段发给它。Agent 需要能联网、运行命令和写入项目目录。
 
 ```text
-请只在当前项目安装题文镜 v0.4.0。
+请只在当前项目安装题文镜 v0.4.1。
 https://github.com/chenjianhui01/tiwenjing-clickbait
 按首页说明，选择当前 Agent 的命令。
 若已有副本，请勿覆盖或重复安装。
@@ -23,12 +23,32 @@ https://github.com/chenjianhui01/tiwenjing-clickbait
 <summary><strong>想在多个项目使用？展开复制全局安装提示词</strong></summary>
 
 ```text
-请为当前 Agent 全局安装题文镜 v0.4.0。
+请为当前 Agent 全局安装题文镜 v0.4.1。
 https://github.com/chenjianhui01/tiwenjing-clickbait
 按首页说明装到当前用户目录，不改项目文件。
 检查已有副本，避免覆盖或重复安装。
 在另一个空项目检查技能列表，复算 11 条样例。
 告诉我调用方式和验证结果，列出未验证项。
+```
+
+</details>
+
+## 检查更新
+
+从 v0.4.1 起，Agent 开始检测时会按技能说明查询 GitHub 最新正式版。发现新版时先问你，**只有你明确同意，才下载并更新当前副本**。选择暂不更新，或者检查超时，都可以继续使用现有版本。可用 `TIWENJING_OFFLINE=1` 关闭版本查询。[更新范围与隐私](docs/release.md#检查与确认更新)
+
+<details>
+<summary><strong>已安装 v0.4.0？展开复制一次性升级提示词</strong></summary>
+
+旧版没有检查入口。把这段话交给能使用终端的 Agent，首次迁移后才会有更新提示。
+
+```text
+请按题文镜官方指南升级现有的 v0.4.0。
+https://github.com/chenjianhui01/tiwenjing-clickbait/blob/main/docs/release.md
+先定位正在使用的副本并查询最新正式版。
+告诉我版本和安装范围，等我确认后再更新。
+不覆盖本地修改，不改变安装范围。
+升级后核对版本、技能发现和 11 条内置样例。
 ```
 
 </details>
@@ -40,13 +60,13 @@ https://github.com/chenjianhui01/tiwenjing-clickbait
 **Codex · 当前项目**　先进入要使用题文镜的项目根目录。
 
 ```sh
-npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a codex -y
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.1 -a codex -y
 ```
 
 **Codex · 全局**　加上 `-g`，当前用户的多个项目可用。
 
 ```sh
-npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a codex -g -y
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.1 -a codex -g -y
 ```
 
 <details>
@@ -55,13 +75,13 @@ npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a codex -g -y
 当前项目
 
 ```sh
-npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a claude-code -y
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.1 -a claude-code -y
 ```
 
 全局
 
 ```sh
-npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a claude-code -g -y
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.1 -a claude-code -g -y
 ```
 
 </details>
@@ -72,13 +92,13 @@ npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a claude-code
 当前项目
 
 ```sh
-npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a gemini-cli -y
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.1 -a gemini-cli -y
 ```
 
 全局
 
 ```sh
-npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.0 -a gemini-cli -g -y
+npx -y skills@1.13.1 add chenjianhui01/tiwenjing-clickbait@v0.4.1 -a gemini-cli -g -y
 ```
 
 </details>
@@ -99,7 +119,7 @@ Codex 和 Gemini CLI 共用 `.agents/skills`，同一范围通常只装一次。
 
 **预期回答**　可以跳过。00:42 的口播限定了人群和期限，00:46 的付款页确认了月费。标题可以保留，封面有实质误导，建议改为“新用户试用 7 天，之后 29 元/月”。仅核对了所给片段。
 
-题文镜沿用 Agent 的模型，无需另配模型密钥。[复算 11 条样例](docs/release.md#确认安装效果)需要 Python 3.9+。只想看效果，可以下载[便携包](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/download/v0.4.0/tiwenjing-clickbait-0.4.0.zip)，解压后双击 [START.html](START.html)，离线切换内置案例。
+题文镜沿用 Agent 的模型，无需另配模型密钥。[复算 11 条样例](docs/release.md#确认安装效果)需要 Python 3.9+。只想看效果，可以下载[便携包](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/download/v0.4.1/tiwenjing-clickbait-0.4.1.zip)，解压后双击 [START.html](START.html)，离线切换内置案例。
 
 ## 用自己的材料试试
 
@@ -142,6 +162,6 @@ Agent 负责理解内容。CLI 和本地 MCP 用于证据整理、校验及复�
 
 [最近一轮真实样本盲测](docs/validation.md#phase-10)覆盖 18 个入口。两位判读者在 9 个入口上都完成了双轴判断且结论一致，8 个共同保留待核，另 1 个仅一方判完。样本有限，适合辅助阅读和复核，不建议用单次结果直接处罚或作出消费决定。
 
-[v0.4.0](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.0) 已通过[打包与回归验证](docs/validation.md#v040)，并完成三种宿主的[项目级与全局安装验证](docs/validation.md#安装验证)。下一步优先补充完整领取路径、真实音画冲突和独立读者标注。欢迎用[脱敏的最小对照案例](.github/ISSUE_TEMPLATE/judgment.md)反馈误判或漏判。
+[v0.4.1](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.1) 已通过[打包与回归验证](docs/validation.md#v041)，三种宿主的[项目级与全局安装验证](docs/validation.md#安装验证)记录了测试版本和范围。下一步优先补充完整领取路径、真实音画冲突和独立读者标注。欢迎用[脱敏的最小对照案例](.github/ISSUE_TEMPLATE/judgment.md)反馈误判或漏判。
 
 [设计与检测规范](docs/README.md) · [历史进度](docs/history.md) · [开发与贡献](CONTRIBUTING.md) · [隐私与安全](SECURITY.md) · [MIT 许可](LICENSE)

@@ -104,6 +104,7 @@ SOURCE = (
     "tests/test_mcp.py",
     "tests/test_workflow.py",
     "tests/test_release.py",
+    "tests/test_updates.py",
     "tests/test_invariants.py",
     "tests/fixtures/clip.srt",
     "tests/fixtures/clip.vtt",
@@ -170,7 +171,7 @@ def extract(artifact, dest):
 
 
 def run(path, *args):
-    env = {**os.environ, "RUN_MEDIA_TESTS": "0"}
+    env = {**os.environ, "RUN_MEDIA_TESTS": "0", "TIWENJING_OFFLINE": "1"}
     return subprocess.check_output(
         [sys.executable, *RUNTIME_FLAGS, *args], cwd=path, env=env, timeout=120
     )

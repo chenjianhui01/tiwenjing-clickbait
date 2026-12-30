@@ -1,6 +1,6 @@
 # 安装、升级与排错
 
-**v0.4.0**　[首页](../README.md) · [试用](examples/try.md) · [MCP](#skill-与-mcp) · [构建](#源码构建与发布前核对) · [版本变化](../CHANGELOG.md)
+**v0.4.1**　[首页](../README.md) · [试用](examples/try.md) · [检查更新](#检查与确认更新) · [MCP](#skill-与-mcp) · [构建](#源码构建与发布前核对) · [版本变化](../CHANGELOG.md)
 
 “题文镜”是显示名称。Skill、安装目录和 MCP 服务统一使用 `tiwenjing-clickbait`。若使用过早期本地包，先看[更新与移除](#更新与移除)。
 
@@ -14,8 +14,8 @@
 | Claude Code | `.claude/skills/tiwenjing-clickbait` | `~/.claude/skills/tiwenjing-clickbait` |
 
 - `~` 表示用户主目录。支持共享技能目录的其他宿主也可能看到同一份技能。`-a` 指定安装目标，不限制其他宿主读取。项目级安装会生成或更新 `skills-lock.json`，提交前请检查改动。
-- 首页命令固定使用安装工具 `skills@1.13.1` 和题文镜标签 `@v0.4.0`。第一个 `-y` 同意 npx 运行工具，末尾的 `-y` 跳过技能安装确认。想逐步确认可以去掉这两个参数。
-- 没装 Node.js 或 Git 时，可下载 [v0.4.0 附件](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.0)，用 [Python 安装器](#项目安装)安装到项目。安装完成会自动自检。`--project` 只接受已有项目目录，请勿把主目录当作全局安装目标。
+- 首页命令固定使用安装工具 `skills@1.13.1` 和题文镜标签 `@v0.4.1`。第一个 `-y` 同意 npx 运行工具，末尾的 `-y` 跳过技能安装确认。想逐步确认可以去掉这两个参数。
+- 没装 Node.js 或 Git 时，可下载 [v0.4.1 附件](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/tag/v0.4.1)，用 [Python 安装器](#项目安装)安装到项目。安装完成会自动自检。`--project` 只接受已有项目目录，请勿把主目录当作全局安装目标。
 - 只需要 Skill 时，无需注册 MCP。需要其他程序调用工具时，再看 [MCP 配置](#skill-与-mcp)。
 
 ## 确认安装效果
@@ -29,7 +29,7 @@ python3 -B -S scripts/detector.py --version
 python3 -B -S scripts/detector.py review --triage references/examples.json
 ```
 
-应显示 `0.4.0`，随后输出 11 行记录，A 的 CBI 为 0，B 为 85。npx 只安装技能目录，不包含 ZIP 中的 `START.html` 和 `tools/install.py`。请勿用 ZIP 安装器的 `--check` 检查 npx 副本。
+应显示 `0.4.1`，随后输出 11 行记录，A 的 CBI 为 0，B 为 85。npx 只安装技能目录，不包含 ZIP 中的 `START.html` 和 `tools/install.py`。请勿用 ZIP 安装器的 `--check` 检查 npx 副本。
 
 **第三步，确认会调用。** 发送[首页案例](../README.md#先试一次)，检查答复是否引用具体时间点并区分标题和封面。命令行复算只验证程序运行。处理链接、音频和视频仍取决于宿主能否获取和理解材料。
 
@@ -37,8 +37,8 @@ python3 -B -S scripts/detector.py review --triage references/examples.json
 
 | 拿到的文件 | 解压后进入 | 适合 |
 |---|---|---|
-| tiwenjing-clickbait-0.4.0.zip | tiwenjing-clickbait | 安装 Skill 或使用本地 MCP |
-| tiwenjing-clickbait-0.4.0-source.zip | tiwenjing-clickbait-0.4.0 | 同样可安装，另含开发文档、示例和测试 |
+| tiwenjing-clickbait-0.4.1.zip | tiwenjing-clickbait | 安装 Skill 或使用本地 MCP |
+| tiwenjing-clickbait-0.4.1-source.zip | tiwenjing-clickbait-0.4.1 | 同样可安装，另含开发文档、示例和测试 |
 
 只需一份。按文件全名选择附件。`SHA256SUMS` 仅列出表中两份 ZIP，平台自动生成的源码归档不在校验范围内。两种包的顶层都有 START.html 和 tools/install.py。解压后双击页面可以对照合成案例，不会发送材料。要使用检测能力，把技能放进你的 Agent 项目。程序复算需要 Python 3.9+，不需要 pip。图片、视频理解依赖宿主能力，[可选媒体工具说明](#从原始材料到报告)另列。
 
@@ -78,7 +78,52 @@ Gemini CLI 也能从 .agents/skills 发现技能。与 Codex 共用工作区时�
 
 把包含 SKILL.md 的完整 tiwenjing-clickbait 文件夹复制到表中对应位置。便携包直接复制解压出的文件夹，源码包复制 skills 下的子目录。确认 SKILL.md 紧跟在技能目录下，没有多套一层同名文件夹。手动复制不会自动自检。源码手动复制时不含安装器和试用页。
 
-### 更新与移除
+## 检查与确认更新
+
+### 什么时候会提示
+
+| 入口 | 查询和选择 |
+|---|---|
+| Skill | Agent 按指南在新检测任务开始时查询，批量只查一次。返回 available 时先展示版本和链接，等用户选择。需要宿主能执行本地命令 |
+| 本地 MCP | 每个服务进程首次使用工具时查询一次。新版提示在首次工具响应的附加文本中，由宿主转告用户。七个工具保持只读。只有 MCP 权限的客户端需要在本地终端确认更新 |
+| 交互式 CLI | 在终端用文件作为输入时，检测前提示。输入 y、yes 或“是”更新，直接回车跳过。提示写到标准错误。管道、重定向、标准输入和 JSONL 批处理不自动查询 |
+| 离线页、安装自检、版本号 | 不主动联网。离线试用页只演示内置样例 |
+
+版本检查只请求[最新正式版](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/latest)，不发送检测内容。启动宿主、服务或命令前在对应进程的环境中设置 `TIWENJING_OFFLINE=1` 可同时关闭查询和更新。网络失败不会阻止检测。[隐私边界](../SECURITY.md#版本检查与更新)
+
+### 终端手动操作
+
+在当前技能目录中运行。Python 3.9+，Windows 可将 `python3` 换为 `py -3`。
+
+```sh
+python3 -B -S scripts/updates.py check
+```
+
+查看 current 和 status。current 表示没有更高的正式版本，available 表示有新版，offline 表示已禁用联网，unavailable 表示这次未能查明。只有当你决定更新，才将下方 X.Y.Z 替换为刚确认的 latest 数字版本号并执行。
+
+```sh
+python3 -B -S scripts/updates.py apply --confirm X.Y.Z
+```
+
+更新器会重新核对版本。若最新版本变化、发现本地修改、附件校验失败或暂存自检失败，就停止安装。成功返回 updated 后，重开 Agent 会话或重启 MCP，按[验证步骤](#确认安装效果)复查。不要在其他程序同时修改这个目录时升级。
+
+### 从 v0.4.0 首次升级
+
+原版没有更新脚本。下载并解压 [v0.4.1 便携包](https://github.com/chenjianhui01/tiwenjing-clickbait/releases/download/v0.4.1/tiwenjing-clickbait-0.4.1.zip)，在新包的 `tiwenjing-clickbait` 目录打开终端。先执行第一条，目标换成旧副本的实际目录。确认需要更新后再执行第二条，X.Y.Z 取第一条返回的 latest。
+
+```sh
+python3 -B -S scripts/updates.py check --target "/原安装位置/tiwenjing-clickbait"
+```
+
+```sh
+python3 -B -S scripts/updates.py apply --target "/原安装位置/tiwenjing-clickbait" --confirm X.Y.Z
+```
+
+不需要先移除旧版。便携包和 Python 安装器副本保留完整布局。按首页命令安装且带有原锁记录的 npx 副本需能运行 Node.js、npx 和 Git，更新器通过 Skills CLI 1.13.1 在临时目录核对同版本技能，并只更新锁中题文镜的条目。使用与安装时相同的用户和环境。手动复制的纯技能目录不额外注册锁记录。Git 源码工作区请用 Git 更新，脚本不会替换源码目录。
+
+## 更新与移除
+
+升级优先按[检查与确认更新](#检查与确认更新)操作。以下是手动移除或重新安装的步骤。
 
 **用 npx 安装的副本。** 先确认安装范围并备份本地修改。移除时，在原项目根目录运行下面的交互命令，选择要移除的宿主。移除全局副本时在命令末尾加 `-g`。Codex 与 Gemini CLI 可能共用同一目录，删除前确认没有其他宿主在用。升级时先读[版本记录](../CHANGELOG.md)，再按目标版本的说明安装。不要混用两套安装器覆盖同一目录。
 
@@ -132,11 +177,11 @@ python3 -B -S tools/install.py --check ../try/tiwenjing-clickbait
 }
 ```
 
-服务启动后等待宿主输入。它只通过管道传递 JSON 消息，不监听端口。支持 initialize 握手路径和按请求传版本的路径，实际联调范围见[验证报告](validation.md)。实现依据包括 [MCP 基础协议](https://modelcontextprotocol.io/specification/2026-07-28/basic)、[工具调用](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)和[消息结构](https://modelcontextprotocol.io/specification/2026-07-28/schema)。
+服务启动后等待宿主输入。它只通过管道传递 JSON 消息，不监听端口。首次调用会[检查版本](#检查与确认更新)，可设置离线环境变量。支持 initialize 握手路径和按请求传版本的路径，实际联调范围见[验证报告](validation.md)。实现依据包括 [MCP 基础协议](https://modelcontextprotocol.io/specification/2026-07-28/basic)、[工具调用](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)和[消息结构](https://modelcontextprotocol.io/specification/2026-07-28/schema)。
 
 | 工具 | 输入和返回 |
 |---|---|
-| `clickbait_guide` | 从 0.4.0-alpha.1 起，从 start 开始，按需取 anchors、decision、format、workflow 和 annotation |
+| `clickbait_guide` | 从 0.4.1-alpha.1 起，从 start 开始，按需取 anchors、decision、format、workflow 和 annotation |
 | `clickbait_plan` | 输入材料、风险、能力和授权预算，返回当前可执行深度、缺口、建议动作 |
 | `clickbait_prepare` | 输入 id、title、可选 body。草稿需要宿主补充 |
 | `clickbait_captions` | 将 SRT/VTT 文本作为 text 直接传入，返回起止毫秒及字幕 |
@@ -183,7 +228,7 @@ python3 -B -S evaluation/replay.py
 python3 -B -S tests/package_skill.py
 ```
 
-[构建脚本](../tests/package_skill.py)按固定清单写入两个 ZIP，排序、时间戳与权限固定。检查同环境重复构建、独立解压、核心测试、安装自检和样例输出一致后，才写入相应版本目录。每个版本使用独立目录。本版输出两份 ZIP 和 `dist/0.4.0/SHA256SUMS`。从解压后的源码根目录运行相同命令可重新构建。比较压缩包校验值时请使用相同的 Python 和压缩库版本。
+[构建脚本](../tests/package_skill.py)按固定清单写入两个 ZIP，排序、时间戳与权限固定。检查同环境重复构建、独立解压、核心测试、安装自检和样例输出一致后，才写入相应版本目录。每个版本使用独立目录。本版输出两份 ZIP 和 `dist/0.4.1/SHA256SUMS`。从解压后的源码根目录运行相同命令可重新构建。比较压缩包校验值时请使用相同的 Python 和压缩库版本。
 
 | 材料 | 处理 |
 |---|---|
